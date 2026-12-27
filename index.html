@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <link rel="icon" href="./cat.svg" />
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,user-scalable=no"
+    />
+    <title>Спорим? — Карточный фокус</title>
+    <script type="module" crossorigin src="./assets/index-BqAMlFiY.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/three-D0bg5ugB.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-n7jpXRgB.css">
+  </head>
+  <body>
+    <canvas id="game"></canvas>
+    <div id="hint" hidden></div>
+    <div id="look">Загружаю рисунки…</div>
+    <div id="speech" hidden>
+      <span aria-live="polite"></span><i aria-hidden="true"></i>
+    </div>
+    <ol
+      id="reply"
+      role="listbox"
+      aria-label="Стрелки вверх и вниз или Q — выбор ответа, E — подтвердить"
+      aria-keyshortcuts="ArrowUp ArrowDown Q E"
+      aria-live="polite"
+      hidden
+    ></ol>
+    <span hidden id="nearKey">E</span>
+    <div id="dot" hidden>·</div>
+    <button id="resumeLook" hidden>Нажми, чтобы продолжить обзор</button>
+    <button id="action" hidden></button>
+    <div id="note" hidden></div>
+    <dialog id="captcha" aria-labelledby="tabName">
+      <header>
+        <span id="tabName">Проверка</span
+        ><button aria-label="Закрыть ноутбук" id="closePC">×</button>
+      </header>
+      <section id="challenge">
+        <h2>Выбери все фото с тюленями</h2>
+        <div id="photos"></div>
+        <footer>
+          <span id="result" role="status"></span
+          ><button id="verify">Проверить</button>
+        </footer>
+      </section>
+      <section id="memes" hidden>
+        <div class="mast"><b>Ласты.нет</b><span>мемы на льдине</span></div>
+        <figure>
+          <img id="photo" alt="" />
+          <figcaption></figcaption>
+        </figure>
+        <footer>
+          <button id="prev" aria-label="Предыдущий мем">←</button>
+          <span id="counter" aria-live="polite"></span>
+          <button id="like" aria-pressed="false" aria-label="Мне нравится">
+            ♡
+          </button>
+          <button id="next" aria-label="Следующий мем">→</button>
+        </footer>
+      </section>
+    </dialog>
+    <div id="choose" hidden>
+      <button id="back">Назад</button><button id="pick">Выбрать</button>
+    </div>
+  </body>
+</html>
