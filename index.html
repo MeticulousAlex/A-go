@@ -3,66 +3,246 @@
   <head>
     <link rel="icon" href="./cat.svg" />
     <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>А го</title>
+    <meta property="og:site_name" content="А го" />
+    <meta property="og:title" content="А го" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://meticulousalex.github.io/A-go/" />
     <meta
-      name="viewport"
-      content="width=device-width,initial-scale=1,user-scalable=no"
+      property="og:image"
+      content="https://meticulousalex.github.io/A-go/snezhok-preview.png"
     />
-    <title>Спорим? — Карточный фокус</title>
-    <script type="module" crossorigin src="./assets/index-BqAMlFiY.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/three-D0bg5ugB.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-n7jpXRgB.css">
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Пачка «Снежка» с чёрным котиком" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="module" crossorigin src="./assets/index-DQBEx1xT.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DgWKPBn9.css">
   </head>
   <body>
-    <canvas id="game"></canvas>
-    <div id="hint" hidden></div>
-    <div id="look">Загружаю рисунки…</div>
-    <div id="speech" hidden>
-      <span aria-live="polite"></span><i aria-hidden="true"></i>
-    </div>
-    <ol
-      id="reply"
-      role="listbox"
-      aria-label="Стрелки вверх и вниз или Q — выбор ответа, E — подтвердить"
-      aria-keyshortcuts="ArrowUp ArrowDown Q E"
-      aria-live="polite"
-      hidden
-    ></ol>
-    <span hidden id="nearKey">E</span>
-    <div id="dot" hidden>·</div>
-    <button id="resumeLook" hidden>Нажми, чтобы продолжить обзор</button>
-    <button id="action" hidden></button>
-    <div id="note" hidden></div>
-    <dialog id="captcha" aria-labelledby="tabName">
-      <header>
-        <span id="tabName">Проверка</span
-        ><button aria-label="Закрыть ноутбук" id="closePC">×</button>
-      </header>
-      <section id="challenge">
-        <h2>Выбери все фото с тюленями</h2>
-        <div id="photos"></div>
-        <footer>
-          <span id="result" role="status"></span
-          ><button id="verify">Проверить</button>
-        </footer>
-      </section>
-      <section id="memes" hidden>
-        <div class="mast"><b>Ласты.нет</b><span>мемы на льдине</span></div>
-        <figure>
-          <img id="photo" alt="" />
-          <figcaption></figcaption>
-        </figure>
-        <footer>
-          <button id="prev" aria-label="Предыдущий мем">←</button>
-          <span id="counter" aria-live="polite"></span>
-          <button id="like" aria-pressed="false" aria-label="Мне нравится">
-            ♡
+    <main id="desktopNotice" hidden>
+      <section aria-labelledby="desktopTitle">
+        <div
+          class="snezhokCarton"
+          role="img"
+          aria-label="Пачка «Снежка» с чёрным котиком"
+        ></div>
+        <h1 id="desktopTitle">УВЫ</h1>
+        <p id="desktopReason">игра только для пк</p>
+        <a id="sendTelegram" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path
+              d="M21.7 3.4 2.4 10.9q-2 .8 0 1.5l4.8 1.5L18.6 6.8q.8-.5.3.2l-9.2 8.4-.3 4.7 2.9-2.9 5.2 3.8q1.4 1 1.8-.9l3.4-15.5q.3-1.6-1-1.2Z"
+            />
+          </svg>
+          Отправить ссылку в Telegram
+        </a>
+        <div class="gameLink">
+          <textarea id="gameURL" aria-label="Ссылка на игру" rows="1" readonly spellcheck="false"></textarea>
+          <button
+            id="copyURL"
+            aria-label="Скопировать ссылку"
+            title="Скопировать ссылку"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              aria-hidden="true"
+            >
+              <rect x="8" y="8" width="13" height="13" rx="3" />
+              <path d="M5 16a2 2 0 0 1-2-2V6a3 3 0 0 1 3-3h8a2 2 0 0 1 2 2" />
+            </svg>
           </button>
-          <button id="next" aria-label="Следующий мем">→</button>
-        </footer>
+        </div>
+        <div id="copyStatus" role="status"></div>
       </section>
-    </dialog>
-    <div id="choose" hidden>
-      <button id="back">Назад</button><button id="pick">Выбрать</button>
-    </div>
+    </main>
+    <template id="gameUI">
+      <canvas id="game" tabindex="-1"></canvas>
+      <div id="look" role="alert" hidden></div>
+      <div id="radioIntro" hidden>
+        <span>Пора бы включить музыку</span>
+        <button id="powerOn" aria-label="Включить радио" hidden></button>
+      </div>
+      <div id="speech" hidden>
+        <span aria-live="polite"></span><i aria-hidden="true"></i>
+      </div>
+      <div id="replyPanel">
+        <div id="replyNav" aria-hidden="true">
+          <span>↑</span><kbd>Q</kbd><span>↓</span>
+        </div>
+        <ol
+          id="reply"
+          role="listbox"
+          aria-label="Стрелки вверх и вниз или Q — выбор ответа, E — подтвердить"
+          aria-keyshortcuts="ArrowUp ArrowDown Q E"
+          aria-live="polite"
+          hidden
+        ></ol>
+        <div id="replyConfirm" aria-hidden="true"><kbd>E</kbd> — ответить</div>
+      </div>
+      <span hidden id="nearKey">E</span>
+      <div id="dot" hidden>·</div>
+      <button id="resumeLook" hidden>Нажми, чтобы продолжить обзор</button>
+      <button id="action" hidden></button>
+      <div id="note" hidden></div>
+      <section id="exhibit" hidden aria-labelledby="itemName">
+        <div id="spin" aria-hidden="true"></div>
+        <article>
+          <h1 id="itemName"></h1>
+          <p id="itemText"></p>
+          <div id="receiver" hidden>
+            <div id="manualFM" role="group" aria-label="Extras" hidden></div>
+            <div id="nowPlaying" aria-live="polite"></div>
+            <div class="tuning">
+              <button id="prevFM" aria-label="Предыдущий трек">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M17 3v4h-4v3h-3v4h3v3h4v4h-5v-3H9v-3H6V9h3V6h3V3z" />
+                </svg>
+              </button>
+              <button id="muteFM" aria-label="Пауза" aria-keyshortcuts="E">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path class="play" d="M6 3.8v16.4L20 12z" />
+                  <path class="pause" d="M5 4h5v16H5zm9 0h5v16h-5z" />
+                </svg>
+                <kbd aria-hidden="true">E</kbd>
+              </button>
+              <button id="switchFM" aria-label="Следующий трек">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M7 3v4h4v3h3v4h-3v3H7v4h5v-3h3v-3h3V9h-3V6h-3V3z" />
+                </svg>
+              </button>
+              <button
+                id="moreFM"
+                aria-expanded="false"
+                aria-controls="manualFM"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M2 4h3v3H2zM8 4h14v3H8zM2 11h3v3H2zM8 11h14v3H8zM2 18h3v3H2zM8 18h14v3H8z"
+                  />
+                </svg>
+                Extras
+              </button>
+            </div>
+            <span id="radioError" role="status"></span>
+          </div>
+        </article>
+        <span class="exitKey">Q</span>
+      </section>
+      <dialog id="pauseMenu" aria-labelledby="pausedTitle">
+        <h1 id="pausedTitle">Пауза</h1>
+        <button id="resumeGame" autofocus>Продолжить</button>
+        <details>
+          <summary>Управление</summary>
+          <dl>
+            <dt>W A S D</dt>
+            <dd>Ходьба</dd>
+            <dt>Мышь</dt>
+            <dd>Осмотреться</dd>
+            <dt>E</dt>
+            <dd>Действие / ответ</dd>
+            <dt>↑ ↓ или Q</dt>
+            <dd>Выбрать реплику</dd>
+            <dt>ЛКМ</dt>
+            <dd>Вращать предмет</dd>
+            <dt>Колесо</dt>
+            <dd>Изменить масштаб</dd>
+            <dt>Q</dt>
+            <dd>Выйти из осмотра</dd>
+          </dl>
+        </details>
+      </dialog>
+      <dialog id="captcha" aria-labelledby="tabName">
+        <header>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="11" fill="#91d8ff" stroke="#003781" />
+            <path
+              d="M2 12h20M4 6q8 4 16 0M4 18q8-4 16 0M12 1c-7 5-7 17 0 22 7-5 7-17 0-22"
+              fill="none"
+              stroke="#1657a8"
+              stroke-width="1.5"
+            />
+          </svg>
+          <span id="tabName">Seal34 — Проверка доступа</span>
+          <button
+            aria-label="Закрыть ноутбук"
+            id="closePC"
+            title="Закрыть (Q)"
+            aria-keyshortcuts="Q"
+          >
+            ×
+          </button>
+        </header>
+        <section id="sealIntro">
+          <img src="./art/seal34.png" alt="Seal34" draggable="false" />
+          <p>Пройди проверку, чтобы войти на Seal34</p>
+          <button id="startCaptcha">пройти капчу</button>
+        </section>
+        <section id="challenge" hidden>
+          <div class="taskLine">
+            <img src="./art/seal34.png" alt="" draggable="false" />
+            <h2 id="instruction">Выбери все фото с тюленями</h2>
+            <span id="progress">Шаг 1 из 3</span>
+          </div>
+          <div id="photos"></div>
+          <div id="slider" hidden>
+            <canvas width="540" height="210" id="puzzle" aria-label="Пазл с манулом"></canvas>
+            <input
+              type="range"
+              min="0"
+              max="100"
+              value="0"
+              aria-label="Сдвинуть фрагмент"
+              id="piece"
+            />
+          </div>
+          <div id="caption" hidden>
+            <img
+              src="./art/beach.png"
+              alt="Улыбающееся яйцо в солнцезащитных очках на пляже"
+            />
+            <div>
+              <label for="answer">Введите недостающее слово</label>
+              <input
+                id="answer"
+                type="text"
+                autocomplete="off"
+                spellcheck="false"
+                maxlength="96"
+                aria-describedby="result"
+              />
+            </div>
+          </div>
+          <footer>
+            <span id="result" role="status"></span>
+            <button id="verify">Проверить</button>
+          </footer>
+        </section>
+        <section id="memes" hidden>
+          <div
+            id="gallery"
+            tabindex="0"
+            role="region"
+            aria-label="Галерея Seal34"
+          >
+            <img
+              class="sealBanner"
+              src="./art/seal34.png"
+              alt="Seal34"
+              draggable="false"
+            />
+          </div>
+        </section>
+      </dialog>
+      <div id="choose" hidden>
+        <button id="back"><kbd>Q</kbd>вернуть</button>
+        <button id="pick"><kbd>E</kbd>подтвердить</button>
+      </div>
+    </template>
   </body>
 </html>
