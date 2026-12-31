@@ -18,8 +18,8 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Пачка «Снежка» с чёрным котиком" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="module" crossorigin src="./assets/index-DQBEx1xT.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DgWKPBn9.css">
+    <script type="module" crossorigin src="./assets/index-BAogejLX.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DztLvK0-.css">
   </head>
   <body>
     <main id="desktopNotice" hidden>
@@ -40,12 +40,8 @@
           Отправить ссылку в Telegram
         </a>
         <div class="gameLink">
-          <textarea id="gameURL" aria-label="Ссылка на игру" rows="1" readonly spellcheck="false"></textarea>
-          <button
-            id="copyURL"
-            aria-label="Скопировать ссылку"
-            title="Скопировать ссылку"
-          >
+          <span>или же</span>
+          <button type="button" id="copyURL">
             <svg
               viewBox="0 0 24 24"
               fill="none"
@@ -56,16 +52,22 @@
               <rect x="8" y="8" width="13" height="13" rx="3" />
               <path d="M5 16a2 2 0 0 1-2-2V6a3 3 0 0 1 3-3h8a2 2 0 0 1 2 2" />
             </svg>
+            Скопировать ссылку
           </button>
+          <div id="copyStatus" role="status"></div>
         </div>
-        <div id="copyStatus" role="status"></div>
       </section>
     </main>
     <template id="gameUI">
       <canvas id="game" tabindex="-1"></canvas>
       <div id="look" role="alert" hidden></div>
       <div id="radioIntro" hidden>
-        <span>Пора бы включить музыку</span>
+        <div id="thoughts" aria-live="polite">
+          <span>что-то как-то скучно</span>
+          <span hidden>включу-ка радио</span>
+          <kbd>E</kbd>
+        </div>
+        <small hidden>включить радио</small>
         <button id="powerOn" aria-label="Включить радио" hidden></button>
       </div>
       <div id="speech" hidden>
@@ -89,7 +91,20 @@
       <div id="dot" hidden>·</div>
       <button id="resumeLook" hidden>Нажми, чтобы продолжить обзор</button>
       <button id="action" hidden></button>
+      <section id="epilogue" hidden>
+        <p>И ведь действительно</p>
+        <p>Снежок вытянул *ТВОЮ* карту</p>
+        <p>хорошие у него фокусы</p>
+        <kbd hidden>E</kbd>
+        <button id="shareGift" hidden>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M21.7 3.4 2.4 10.9q-2 .8 0 1.5l4.8 1.5L18.6 6.8q.8-.5.3.2l-9.2 8.4-.3 4.7 2.9-2.9 5.2 3.8q1.4 1 1.8-.9l3.4-15.5q.3-1.6-1-1.2Z"/>
+          </svg>
+          Отправить код в Telegram
+        </button>
+      </section>
       <div id="note" hidden></div>
+      <div id="itemCaptions" role="status"></div>
       <section id="exhibit" hidden aria-labelledby="itemName">
         <div id="spin" aria-hidden="true"></div>
         <article>
@@ -98,6 +113,12 @@
           <div id="receiver" hidden>
             <div id="manualFM" role="group" aria-label="Extras" hidden></div>
             <div id="nowPlaying" aria-live="polite"></div>
+            <div class="timeline">
+              <span id="elapsedFM" aria-hidden="true">0:00</span>
+              <input id="seekFM" type="range" min="0" max="1" step="0.1" value="0"
+                aria-label="Перемотка трека" disabled />
+              <span id="durationFM" aria-hidden="true">0:00</span>
+            </div>
             <div class="tuning">
               <button id="prevFM" aria-label="Предыдущий трек">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -132,7 +153,13 @@
             <span id="radioError" role="status"></span>
           </div>
         </article>
-        <span class="exitKey">Q</span>
+        <button class="exitKey" aria-label="Вернуть предмет" aria-keyshortcuts="Q" title="Вернуть предмет (Q)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"
+            stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+            <path d="M9 4 3 10l6 6M4 10h9a8 8 0 0 1 8 8v2"/>
+          </svg>
+          <kbd>Q</kbd>
+        </button>
       </section>
       <dialog id="pauseMenu" aria-labelledby="pausedTitle">
         <h1 id="pausedTitle">Пауза</h1>
